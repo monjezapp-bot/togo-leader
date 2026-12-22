@@ -305,3 +305,39 @@ html.forcephone .distsheet{left:0!important;right:0!important;margin:0 auto!impo
 .apin.hole{background:transparent!important;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 1px 4px rgba(0,0,0,.25);font-size:0}
 .apin.hole .aplab{display:block;position:absolute;top:33px;left:50%;transform:translateX(-50%);background:#fff;color:#1f2937;border-radius:6px;padding:0 5px;font-size:10px;font-weight:700;line-height:15px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.28)}
 .apin.hole.apx{border-style:dashed}
+
+/* ===== desktop layout (screens wider than 850px, mouse/trackpad) ===== */
+/* mobile layout is untouched: every rule below only applies above 850px with a fine pointer */
+@media (min-width:851px) and (pointer:fine){
+  body{background:var(--bg);padding-right:224px}
+  #app{max-width:none;margin:0;box-shadow:none}
+  header{padding:14px 26px;gap:14px}
+  header img{height:32px;max-width:170px}
+  header .ttl{font-size:19px}
+  header .sub{font-size:12px}
+  main{padding:22px 26px 34px}
+  .tabsbar{position:fixed;top:0;bottom:0;right:0;left:auto;transform:none;width:224px;max-width:none;background:var(--navy);border-top:0;border-left:1px solid rgba(255,255,255,.10);flex-direction:column;justify-content:flex-start;gap:6px;padding:20px 12px;overflow-y:auto}
+  .tabsbar a{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border-top:0;font-size:14.5px;font-weight:600;color:#c6d5e5;text-align:right}
+  .tabsbar a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tabsbar a.on{background:rgba(239,107,24,.18);color:#fff;border-top-color:transparent}
+  .tabsbar .ic{font-size:18px;line-height:1;width:24px;text-align:center}
+  .card{padding:18px 20px;border-radius:16px}
+  .card.flat{padding:14px 20px}
+  .statgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .stat .v{font-size:22px}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .search{max-width:520px}
+  .order-row .head{padding:14px 18px}
+  .order-row .detail{padding:14px 18px}
+  .tablewrap{overflow-x:auto}
+  .dtable{width:100%;font-size:13px}
+  .dtable th,.dtable td{padding:10px 12px}
+  .legacybody{padding:6px 16px 16px}
+  dialog{max-width:760px}
+  #authPanel{margin:70px auto}
+  #loadingNote{margin:90px auto}
+  #toast{top:22px;left:calc((100% - 224px)/2)}
+  .btnrow .btn{flex:0 1 auto;min-width:150px}
+  .btnrow{gap:12px}
+  .timeline{margin-right:10px;padding-right:20px}
+}
