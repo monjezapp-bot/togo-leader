@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12263c">
+<title>ToGo Leader</title>
+<link rel="stylesheet" href="fonts/rider-fonts.css">
+<link rel="stylesheet" href="styles-v4.css?v=20261221rp4">
+</head>
+<body>
+<header>
+  <button class="backbtn" id="backbtn" aria-label="رجوع">→</button>
+  <img src="./assets/logo.png" alt="ToGo">
+  <div style="flex:1"><div class="ttl" id="htitle">لوحة اليوم</div><div class="sub" id="hsub">تطبيق الليدر</div></div>
+  <button id="logout" hidden>خروج</button>
+  <div id="message" role="status"></div>
+</header>
+<div id="loadingNote">جارٍ التحقق من الجلسة…</div>
+<section id="authPanel" hidden>
+  <div class="card">
+  <h2>دخول التشغيل</h2>
+  <p>حساب التشغيل المعتمد فقط. كل إجراء بعد المراجعة يسجل في قاعدة التشغيل.</p>
+  <form id="loginForm">
+    <label>البريد<input id="email" type="email" autocomplete="username" required dir="ltr"></label>
+    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+    <button class="primary" id="signIn">دخول</button>
+    <p id="authError"></p>
+  </form>
+  </div>
+</section>
+<div id="app" hidden>
+  <main id="main"></main>
+  <nav class="tabsbar" id="tabsbar">
+    <a href="#/home" data-tab="home"><span class="ic">⌂</span>الرئيسية</a>
+    <a href="#/batches" data-tab="batches"><span class="ic">▤</span>الطلبيات</a>
+    <a href="#/orders" data-tab="orders"><span class="ic">☰</span>الأوردرات</a>
+    <a href="#/riders" data-tab="riders"><span class="ic">☺</span>المناديب</a>
+    <a href="#/finance" data-tab="finance"><span class="ic">٪</span>الماليات</a>
+    <a href="#/more" data-tab="more"><span class="ic">⋯</span>المزيد</a>
+  </nav>
+  <div id="legacyHidden" hidden aria-hidden="true">
+    <nav id="nav"></nav>
+    <select id="period"><option value="day">اليوم</option><option value="month">الشهر</option><option value="year">السنة</option></select>
+    <input type="date" id="date">
+    <input id="search" type="search">
+    <button id="new"></button>
+    <button id="refresh"></button>
+    <div id="path"></div>
+    <h2 id="title"></h2>
+    <span id="subtitle"></span>
+    <button id="exportTable"></button>
+    <button id="printTable"></button>
+    <input id="fromDate">
+    <input id="toDate">
+    <button id="applyDates"></button>
+    <button id="todayRange"></button>
+    <button id="monthRange"></button>
+    <button id="allRange"></button>
+    <span id="cellName"></span>
+    <span id="cellValue"></span>
+    <div id="content"></div>
+    <div id="tabs"></div>
+    <span id="visualStatus"></span>
+  </div>
+</div>
+<div id="toast"></div>
+<dialog id="dialog"><h3 id="dtitle"></h3><div id="dbody"></div><p id="formError" class="danger"></p><button id="close" style="margin-top:18px">إغلاق</button></dialog>
+<script>
+setTimeout(function(){if(!window.__togoBootOK){var n=document.getElementById('loadingNote');if(n){n.hidden=false;n.textContent='النسخة لم تكتمل التحميل — اضغط هنا لإعادة التحميل';n.style.cursor='pointer';n.style.background='#7f1d1d';n.style.color='#fff';n.onclick=function(){location.reload()}}}},20000);
+</script>
+<script type="module" src="app-v4.js?v=20261221rp5"></script>
+</body>
+</html>
