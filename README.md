@@ -55,3 +55,15 @@ company_order_ref, customer_name, phone, address, lat, lng, product_egp, deliver
 python3 -m http.server 8080
 
 ثم افتح http://localhost:8080 . عند نقل المصدر لمعاينة منفصلة، عطّل runtime في config.js أولًا. لا توجد بيانات تجريبية تلقائية. فتح index.html مباشرة من القرص لا يضمن عمل وحدات JavaScript.
+
+## مطابقة الريبو للنسخة اللايف (30 ديسمبر 2026)
+
+الكود اللي شغال على `https://togo-leader.pages.dev` النهاردة اتنسخ حرفيًا هنا، بعد ما اتقارن واتأكد إنه كان متقدم على الريبو (٣٩ سطر + دالة `forceLatinLabels` مش موجودة كانت في الريبو).
+
+| الملف | النسخة اللايف | sha256 |
+|---|---|---|
+| `mirror/app-v4.js` | `app-v4.js?v=20261230post1` | `e1e0f2a5…` (شوف `mirror/SHA256SUMS`) |
+| `mirror/index.html` | صفحة اللايف | شوف `mirror/SHA256SUMS` |
+| `mirror/styles-v4.css` | `styles-v4.css?v=20261221rp4` | شوف `mirror/SHA256SUMS` |
+
+القاعدة من هنا: أي تغيير يتنشر على اللايف يتكومّت في نفس اليوم، والريبو يفضل مطابق للنسخة اللي على الناس.
